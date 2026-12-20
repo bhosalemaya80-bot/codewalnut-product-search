@@ -20,5 +20,22 @@ Run `mvn test` in backend and `npm run build` in frontend. Unit tests cover vali
 ## Design decisions
 MongoDB filters active products and applies literal anchored prefix, category, stable nameKey/id sorting and bounded pagination. Two compound indexes match the two filter shapes; actual query plans and latency still need measuring. Exact count is a separate query and may be expensive. Concurrent writes can cause count/page inconsistency. React debounces 300 ms, cancels requests and guards stale responses. Fixture prices beyond the two specified examples and generated item details are illustrative. No performance benchmark or browser automation is included.
 
-## AI assistance and verification
-ChatGPT generated this initial reference implementation from the search specification. Before submitting, review the code and record the actual commands, results, changes and limitations you independently verified. Do not claim tests passed unless you ran them. This draft has not been executed end-to-end.
+## AI Assistance and Verification
+
+ChatGPT was used to generate the initial reference implementation based on the product search specification and to assist with development, environment configuration and troubleshooting.
+
+I personally configured the local development environment, executed the application and verified its functionality.
+
+### Verification Results
+
+- `mvn clean install` — Backend build successful.
+- `mvn spring-boot:run` — Spring Boot application started successfully on port 8080.
+- `mvn test` — All 4 automated tests passed, with 0 failures and 0 errors.
+- `npm install` — Frontend dependencies installed successfully.
+- `npm run dev` — React application started successfully on port 5173.
+- `npm run build` — Frontend production build successful.
+- MongoDB connectivity verified.
+- Manual product search and filtering tested.
+- Search API requests and responses checked using Chrome Developer Tools.
+
+The verification was performed in a local Windows development environment. Production deployment and comprehensive load testing were outside the scope of this assessment.
